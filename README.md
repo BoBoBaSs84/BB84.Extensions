@@ -19,8 +19,8 @@ independent NuGet packages so you only take the dependency you need.
 
 | Package                                                            | Targets                                                   | NuGet                                                                                                                                                       |
 | ------------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [BB84.Extensions](src/BB84.Extensions/README.md)                   | netstandard2.0 / 2.1 · net472 · net481 · net8.0 · net10.0 | [![NuGet](https://img.shields.io/nuget/v/BB84.Extensions.svg?logo=nuget&logoColor=white)](https://www.nuget.org/packages/BB84.Extensions)                   |
-| [BB84.WinForms.Extensions](src/BB84.WinForms.Extensions/README.md) | net472 · net481 · net8.0-windows · net10.0-windows        | [![NuGet](https://img.shields.io/nuget/v/BB84.WinForms.Extensions.svg?logo=nuget&logoColor=white)](https://www.nuget.org/packages/BB84.WinForms.Extensions) |
+| [BB84.Extensions](src/BB84.Extensions/README.md)                   | netstandard2.0 / 2.1 · net472 · net481 · net10.0          | [![NuGet](https://img.shields.io/nuget/v/BB84.Extensions.svg?logo=nuget&logoColor=white)](https://www.nuget.org/packages/BB84.Extensions)                   |
+| [BB84.WinForms.Extensions](src/BB84.WinForms.Extensions/README.md) | net472 · net481 · net10.0-windows                         | [![NuGet](https://img.shields.io/nuget/v/BB84.WinForms.Extensions.svg?logo=nuget&logoColor=white)](https://www.nuget.org/packages/BB84.WinForms.Extensions) |
 
 ## 📦 Libraries
 
@@ -61,7 +61,7 @@ Windows Forms specific. Data-binding helpers for controls, following a fluent
 - **NumericUpDown** — `WithValueBinding`, `WithMinimumBinding`, `WithMaximumBinding`, `WithIncrementBinding`, `WithDecimalPlacesBinding`
 - **PictureBox** — `WithImageBinding`
 - **ProgressBar / ScrollBar / TrackBar** — `WithValueBinding`
-- **ToolStripItem** _(net8.0+)_ — `WithEnabledBinding`, `WithTextBinding`, `WithVisibleBinding`
+- **ToolStripItem** _(net10.0+)_ — `WithEnabledBinding`, `WithTextBinding`, `WithVisibleBinding`
 
 ## 💾 Installation
 

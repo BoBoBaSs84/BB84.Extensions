@@ -36,9 +36,7 @@ body:
         - netstandard2.1
         - net472
         - net481
-        - net8.0
         - net10.0
-        - net8.0-windows
         - net10.0-windows
     validations:
       required: true
