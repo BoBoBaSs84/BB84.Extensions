@@ -54,7 +54,7 @@ internal static class Guard
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static void ThrowIfNullOrEmpty([NotNull] string? argument, [CallerArgumentExpression(nameof(argument))] string? paramName = null)
 	{
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 		ArgumentException.ThrowIfNullOrEmpty(argument, paramName);
 #else
 		ThrowIfNull(argument, paramName);
@@ -78,7 +78,7 @@ internal static class Guard
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	internal static void ThrowIfNullOrWhiteSpace([NotNull] string? argument, [CallerArgumentExpression(nameof(argument))] string? paramName = null)
 	{
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 		ArgumentException.ThrowIfNullOrWhiteSpace(argument, paramName);
 #else
 		ThrowIfNull(argument, paramName);

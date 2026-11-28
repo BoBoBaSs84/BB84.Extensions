@@ -11,6 +11,6 @@
     <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:BB84.Extensions.EnumerableExtensions.Chunk``1(System.Collections.Generic.IEnumerable{``0},System.Int32)</Target>
     <Left>lib/netstandard2.1/BB84.Extensions.dll</Left>
-    <Right>lib/net8.0/BB84.Extensions.dll</Right>
+    <Right>lib/net10.0/BB84.Extensions.dll</Right>
   </Suppression>
 </Suppressions>

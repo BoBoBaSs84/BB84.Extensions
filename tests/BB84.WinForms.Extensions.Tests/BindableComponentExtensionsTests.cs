@@ -34,7 +34,7 @@ public sealed class BindableComponentExtensionsTests
 		Assert.IsFalse(label.DataBindings[0].FormattingEnabled);
 	}
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 	[TestMethod]
 	public void WithBindingShouldAlsoWorkForComponentsThatAreNotControls()
 	{

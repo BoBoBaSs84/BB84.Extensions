@@ -3,7 +3,7 @@
 //
 // This source code is licensed under the MIT license found in the
 // LICENSE file in the root directory of this source tree.
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 using BB84.WinForms.Extensions.Common;
 
 namespace BB84.WinForms.Extensions;

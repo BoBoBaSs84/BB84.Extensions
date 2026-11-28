@@ -96,7 +96,7 @@ public static partial class StringExtensions
 		byte[] buffer = Encoding.UTF8.GetBytes(value);
 		byte[] aesKey = new byte[AesKeySize];
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 		Buffer.BlockCopy(SHA512.HashData(Encoding.UTF8.GetBytes(key)), 0, aesKey, 0, AesKeySize);
 #else
 		using SHA512 hash = SHA512.Create();
@@ -137,7 +137,7 @@ public static partial class StringExtensions
 		byte[] combined = encryptedValue.FromBase64();
 		byte[] aesKey = new byte[AesKeySize];
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 		Buffer.BlockCopy(SHA512.HashData(Encoding.UTF8.GetBytes(key)), 0, aesKey, 0, AesKeySize);
 #else
 		using SHA512 hash = SHA512.Create();

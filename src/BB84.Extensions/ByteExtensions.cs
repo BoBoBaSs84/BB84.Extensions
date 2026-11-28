@@ -173,7 +173,7 @@ public static partial class ByteExtensions
 	/// <returns>A byte array containing the computed SHA-256 hash value.</returns>
 	public static byte[] GetSHA256(this byte[] value)
 	{
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 		return SHA256.HashData(value);
 #else
 		using SHA256 algorithm = SHA256.Create();
@@ -198,7 +198,7 @@ public static partial class ByteExtensions
 	/// <returns>A byte array containing the computed SHA-512 hash value.</returns>
 	public static byte[] GetSHA512(this byte[] value)
 	{
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
 		return SHA512.HashData(value);
 #else
 		using SHA512 algorithm = SHA512.Create();
