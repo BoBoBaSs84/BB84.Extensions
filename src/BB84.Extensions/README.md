@@ -372,7 +372,7 @@ byte[] bytes = await stream.ToByteArrayAsync(cancellationToken);
 
 ### String extensions
 
-`StringExtensions` covers compression, encryption, hashing, encoding, formatting, and validation.
+`StringExtensions` covers compression, hashing, encoding, formatting, and validation.
 
 ```csharp
 string value = "Hello, World!";
@@ -380,10 +380,6 @@ string value = "Hello, World!";
 // Compression
 string compressed   = value.Compress();
 string decompressed = compressed.Decompress();
-
-// AES encryption (key is hashed internally)
-string encrypted  = value.Encrypt("my-secret-key");
-string decrypted  = encrypted.Decrypt("my-secret-key");
 
 // Hashing (returns uppercase hex string)
 string md5Utf8      = value.GetMD5();
