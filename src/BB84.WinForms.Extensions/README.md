@@ -126,7 +126,8 @@ type, constrained to `FlagsControlBase`. A control derived from the base gets al
 line of extra code, and a chain keeps the concrete type it started with.
 
 The enum bound to either control must define a zero-valued flag, which represents "nothing
-selected"; assigning a type without one throws an `ArgumentException`.
+selected"; assigning a type without one throws an `ArgumentException`. Enums with an underlying type
+of `ulong` are not supported and throw an `ArgumentException` as well.
 
 ### ListBox extensions
 

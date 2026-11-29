@@ -279,6 +279,10 @@ public abstract partial class FlagsControlBase : UserControl
 			if (!Attribute.IsDefined(value, typeof(FlagsAttribute)))
 				throw new ArgumentException("EnumType must be decorated with FlagsAttribute.", nameof(value));
 
+			// Flag bits are handled as long, which cannot hold ulong values above long.MaxValue.
+			if (Enum.GetUnderlyingType(value) == typeof(ulong))
+				throw new ArgumentException("EnumType with an underlying type of ulong is not supported.", nameof(value));
+
 			foreach (Enum enumValue in Enum.GetValues(value))
 			{
 				if (Convert.ToInt64(enumValue, CultureInfo.InvariantCulture) == 0)
