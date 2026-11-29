@@ -96,6 +96,14 @@ public abstract class FlagsControlTestsBase<TControl> where TControl : FlagsCont
 	}
 
 	[TestMethod]
+	public void AssigningAnEnumWithAnUnsignedLongUnderlyingTypeShouldThrow()
+	{
+		using TControl control = new();
+
+		Assert.Throws<ArgumentException>(() => control.EnumType = typeof(UnsignedLongTestEnumerator));
+	}
+
+	[TestMethod]
 	public void AssigningAValueOfADifferentEnumShouldThrow()
 	{
 		using TControl control = new() { EnumType = typeof(FlagsTestEnumerator) };
@@ -149,4 +157,11 @@ internal enum NoZeroTestEnumerator
 {
 	First = 1,
 	Second = 2
+}
+
+[Flags]
+internal enum UnsignedLongTestEnumerator : ulong
+{
+	None = 0,
+	Top = 1UL << 63
 }
