@@ -71,7 +71,7 @@ public static class HttpClientExtensions
 	/// <param name="client">The http client which should use the basic authentication.</param>
 	/// <param name="username">The username to be used.</param>
 	/// <param name="password">The password to be used.</param>
-	/// <param name="encoding">The encoding to be used for the username and password. Default is ASCII.</param>
+	/// <param name="encoding">The encoding to be used for the username and password. Default is UTF-8 (RFC 7617).</param>
 	/// <returns>The same <see cref="HttpClient"/> instance so that multiple calls can be chained.</returns>
 	public static HttpClient WithBasicAuthentication(this HttpClient client, string username, string password, Encoding? encoding = null)
 	{
@@ -79,7 +79,7 @@ public static class HttpClientExtensions
 		Guard.ThrowIfNull(password);
 		if (string.IsNullOrWhiteSpace(username))
 			throw new ArgumentException("The username must not be empty or whitespace.", nameof(username));
-		encoding ??= Encoding.ASCII;
+		encoding ??= Encoding.UTF8;
 		client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(Constants.HttpHeaders.BasicScheme, Convert.ToBase64String(encoding.GetBytes($"{username}:{password}")));
 		return client;
 	}
