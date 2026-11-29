@@ -18,16 +18,16 @@ namespace BB84.Extensions;
 public static class IntegerExtensions
 {
 	/// <summary>
-	/// Generates an array of integers starting from a specified minimum value up to the given value.
+	/// Generates an array of integers counting down from the given value to a specified minimum value.
 	/// </summary>
 	/// <remarks>
-	/// The result contains one element per value in the range and starts at <paramref name="minValue"/>,
-	/// so its length is the size of the range rather than the size of the upper bound.
+	/// The result contains one element per value in the range, starts at <paramref name="value"/> and
+	/// ends at <paramref name="minValue"/>, so it is ordered descending.
 	/// </remarks>
-	/// <param name="value">The maximum value in the resulting array. Must be greater than or equal to <paramref name="minValue"/>.</param>
+	/// <param name="value">The starting (maximum) value of the array. Must be greater than or equal to <paramref name="minValue"/>.</param>
 	/// <param name="minValue">The minimum value in the resulting array. Must be less than or equal to <paramref name="value"/>.</param>
 	/// <returns>
-	/// An array of integers ranging from <paramref name="minValue"/> to <paramref name="value"/> (inclusive).
+	/// An array of integers ranging from <paramref name="value"/> down to <paramref name="minValue"/> (inclusive).
 	/// </returns>
 	/// <exception cref="ArgumentOutOfRangeException">
 	/// Thrown if <paramref name="minValue"/> is greater than <paramref name="value"/>.
@@ -37,7 +37,9 @@ public static class IntegerExtensions
 		if (value < minValue)
 			throw new ArgumentOutOfRangeException(nameof(minValue), "Minimum value must be smaller than the starting value.");
 
-		return Range(minValue, value);
+		int[] array = Range(minValue, value);
+		Array.Reverse(array);
+		return array;
 	}
 
 	/// <summary>
@@ -67,8 +69,8 @@ public static class IntegerExtensions
 	/// Builds the inclusive range between the two bounds.
 	/// </summary>
 	/// <remarks>
-	/// <see cref="ArrayUp(int, int)"/> and <see cref="ArrayDown(int, int)"/> only differ in which
-	/// parameter carries which bound, so both are expressed through this one implementation.
+	/// Shared by <see cref="ArrayUp(int, int)"/> and <see cref="ArrayDown(int, int)"/>; the latter
+	/// reverses the result to count down.
 	/// </remarks>
 	/// <param name="lower">The inclusive lower bound.</param>
 	/// <param name="upper">The inclusive upper bound.</param>

@@ -1,4 +1,4 @@
-﻿// Copyright: 2023 Robert Peter Meyer
+// Copyright: 2023 Robert Peter Meyer
 // License: MIT
 //
 // This source code is licensed under the MIT license found in the
@@ -29,7 +29,7 @@ public sealed partial class IntegerExtensionsTests
 	}
 
 	[TestMethod]
-	[Description("Should start at the given minimum instead of padding the array with leading zeros.")]
+	[Description("Should end at the given minimum instead of padding the array with zeros.")]
 	public void ArrayDownShouldNotPadWithLeadingZeros()
 	{
 		int value = 10;
@@ -38,8 +38,8 @@ public sealed partial class IntegerExtensionsTests
 		int[] array = value.ArrayDown(minValue);
 
 		Assert.HasCount(6, array);
-		Assert.AreEqual(5, array[0]);
-		Assert.AreEqual(10, array[5]);
+		Assert.AreEqual(10, array[0]);
+		Assert.AreEqual(5, array[5]);
 	}
 
 	[TestMethod]
@@ -51,8 +51,17 @@ public sealed partial class IntegerExtensionsTests
 
 		int[] array = value.ArrayDown(minValue);
 
-		Assert.HasCount(5, array);
-		Assert.AreEqual(-2, array[0]);
-		Assert.AreEqual(2, array[4]);
+		int[] expected = { 2, 1, 0, -1, -2 };
+		CollectionAssert.AreEqual(expected, array);
+	}
+
+	[TestMethod]
+	[Description("Should return the values in descending order.")]
+	public void ArrayDownShouldBeDescending()
+	{
+		int[] array = 10.ArrayDown(5);
+
+		int[] expected = { 10, 9, 8, 7, 6, 5 };
+		CollectionAssert.AreEqual(expected, array);
 	}
 }
