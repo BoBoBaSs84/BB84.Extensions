@@ -12,4 +12,16 @@ public sealed partial class ByteExtensionsTests
 	[DataRow(new byte[0], "")]
 	public void FromBase64Test(byte[] expected, string value)
 		=> Assert.IsTrue(expected.SequenceEqual(value.FromBase64()));
+
+	[TestMethod]
+	[DataRow("my-secret-token!")]
+	[DataRow("VW5pdFRlc3Q")]
+	public void FromBase64ExceptionTest(string value)
+	{
+		ArgumentException ex = Assert.ThrowsExactly<ArgumentException>(() => value.FromBase64());
+
+		Assert.DoesNotContain(value, ex.Message);
+		Assert.AreEqual(nameof(value), ex.ParamName);
+		Assert.IsInstanceOfType<FormatException>(ex.InnerException);
+	}
 }
