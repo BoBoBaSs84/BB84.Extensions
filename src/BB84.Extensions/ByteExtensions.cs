@@ -6,7 +6,6 @@
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 
 using BB84.Extensions.Common;
 
@@ -24,15 +23,6 @@ namespace BB84.Extensions;
 public static partial class ByteExtensions
 {
 	internal const int DefaultMaxDecompressedLength = 100 * 1024 * 1024;
-
-#if NET7_0_OR_GREATER
-	private static readonly Regex Base64Regex = GeneratedBase64Regex();
-
-	[GeneratedRegex(@"^[a-zA-Z0-9\+/]*={0,3}$", RegexOptions.None)]
-	private static partial Regex GeneratedBase64Regex();
-#else
-	private static readonly Regex Base64Regex = new(@"^[a-zA-Z0-9\+/]*={0,3}$", RegexOptions.None);
-#endif
 
 	/// <summary>
 	/// Compresses the specified byte array using the Deflate algorithm.
@@ -126,15 +116,14 @@ public static partial class ByteExtensions
 		if (value.IsNullOrEmpty())
 			return [];
 
-		value = value.Trim();
-		bool isValidBase64 = (value.Length % 4 == 0) && Base64Regex.IsMatch(value);
-
-		if (!isValidBase64)
-			throw new ArgumentException($"{value} is not valid base64");
-
-		byte[] bytes = Convert.FromBase64String(value);
-
-		return bytes;
+		try
+		{
+			return Convert.FromBase64String(value.Trim());
+		}
+		catch (FormatException ex)
+		{
+			throw new ArgumentException("Value is not valid base64.", nameof(value), ex);
+		}
 	}
 
 	/// <summary>
