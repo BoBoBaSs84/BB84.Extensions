@@ -180,10 +180,14 @@ public static class DateTimeExtensions
 	/// <returns>An integer representing the week of the year.</returns>
 	public static int WeekOfYear(this DateTime value, CalendarWeekRule rule = CalendarWeekRule.FirstFourDayWeek, DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
 	{
-		DayOfWeek day = CultureInfo.InvariantCulture.Calendar.GetDayOfWeek(value);
+		// The 3-day shift corrects GetWeekOfYear only for ISO 8601 (FirstFourDayWeek + Monday).
+		if (rule == CalendarWeekRule.FirstFourDayWeek && firstDayOfWeek == DayOfWeek.Monday)
+		{
+			DayOfWeek day = CultureInfo.InvariantCulture.Calendar.GetDayOfWeek(value);
 
-		if (day is >= DayOfWeek.Monday and <= DayOfWeek.Wednesday)
-			value = value.AddDays(3);
+			if (day is >= DayOfWeek.Monday and <= DayOfWeek.Wednesday)
+				value = value.AddDays(3);
+		}
 
 		return CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(value, rule, firstDayOfWeek);
 	}
