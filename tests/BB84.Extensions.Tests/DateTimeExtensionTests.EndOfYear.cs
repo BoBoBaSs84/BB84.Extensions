@@ -11,4 +11,9 @@ public sealed partial class DateTimeExtensionTests
 	[DynamicData(nameof(GetEndOfYearTestData))]
 	public void EndOfYearTest(DateTime value, DateTime expected)
 		=> Assert.AreEqual(expected, value.EndOfYear());
+
+	[TestMethod]
+	[DataRow(DateTimeKind.Unspecified), DataRow(DateTimeKind.Utc), DataRow(DateTimeKind.Local)]
+	public void EndOfYearKeepsKindTest(DateTimeKind kind)
+		=> Assert.AreEqual(kind, new DateTime(2026, 11, 15, 12, 0, 0, kind).EndOfYear().Kind);
 }

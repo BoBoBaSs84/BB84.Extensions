@@ -16,4 +16,9 @@ public sealed partial class DateTimeExtensionTests
 	[DataRow(0), DataRow(13)]
 	public void StartOfFiscalYearExceptionTest(int startMonth)
 		=> Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new DateTime(2000, 1, 1).StartOfFiscalYear(startMonth));
+
+	[TestMethod]
+	[DataRow(DateTimeKind.Unspecified), DataRow(DateTimeKind.Utc), DataRow(DateTimeKind.Local)]
+	public void StartOfFiscalYearKeepsKindTest(DateTimeKind kind)
+		=> Assert.AreEqual(kind, new DateTime(2026, 11, 15, 12, 0, 0, kind).StartOfFiscalYear().Kind);
 }
