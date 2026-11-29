@@ -298,17 +298,18 @@ public static partial class StringExtensions
 	/// Converts the specified string to its Base64-encoded representation using the specified encoding.
 	/// </summary>
 	/// <remarks>
-	/// If the <paramref name="value"/> is null or consists only of whitespace, an empty string is returned.
+	/// If the <paramref name="value"/> is null or empty, an empty string is returned.
+	/// Whitespace-only input is encoded like any other text.
 	/// </remarks>
 	/// <param name="value">The string to encode.</param>
 	/// <param name="encoding">The character encoding to use for converting the string to bytes.</param>
 	/// <returns>
 	/// A Base64-encoded string representation of the input string, or an empty string if <paramref name="value"/>
-	/// is null or whitespace.
+	/// is null or empty.
 	/// </returns>
 	public static string ToBase64(this string value, Encoding encoding)
 	{
-		if (value.IsNullOrWhiteSpace())
+		if (value.IsNullOrEmpty())
 			return string.Empty;
 
 		byte[] buffer = encoding.GetBytes(value);
