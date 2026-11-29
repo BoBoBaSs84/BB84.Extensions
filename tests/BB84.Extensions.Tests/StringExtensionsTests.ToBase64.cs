@@ -12,6 +12,7 @@ public sealed partial class StringExtensionsTests
 	[TestMethod]
 	[DataRow("VW5pdFRlc3Q=", "UnitTest")]
 	[DataRow("", "")]
+	[DataRow("ICAg", "   ")]
 	public void ToBase64Test(string expected, string value)
 		=> Assert.AreEqual(expected, value.ToBase64(Encoding.UTF8));
 }
