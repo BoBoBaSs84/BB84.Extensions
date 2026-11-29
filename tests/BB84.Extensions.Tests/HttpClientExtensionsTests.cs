@@ -61,13 +61,14 @@ public sealed class HttpClientExtensionsTests
 
 	[TestMethod]
 	[DataRow("FancyUserName", "FancyPassword")]
+	[DataRow("user", "Jürgen1")]
 	public void WithBasicAuthenticationShouldSetAuthorizationHeader(string username, string password)
 	{
 		using HttpClient client = new HttpClient()
 			.WithBasicAuthentication(username, password);
 
 		Assert.AreEqual("Basic", client.DefaultRequestHeaders.Authorization!.Scheme);
-		Assert.AreEqual(Convert.ToBase64String(Encoding.ASCII.GetBytes($"{username}:{password}")), client.DefaultRequestHeaders.Authorization.Parameter);
+		Assert.AreEqual($"{username}:{password}", Encoding.UTF8.GetString(Convert.FromBase64String(client.DefaultRequestHeaders.Authorization.Parameter!)));
 	}
 
 	[TestMethod]
