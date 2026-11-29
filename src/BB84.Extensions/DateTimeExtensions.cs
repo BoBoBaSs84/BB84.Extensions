@@ -97,7 +97,7 @@ public static class DateTimeExtensions
 		if (startMonth is < 1 or > 12)
 			throw new ArgumentOutOfRangeException(nameof(startMonth), "Must be between 1 and 12.");
 
-		DateTime startOfFiscalYear = new(value.Year, startMonth, 1);
+		DateTime startOfFiscalYear = new(value.Year, startMonth, 1, 0, 0, 0, value.Kind);
 
 		return startOfFiscalYear <= value ? startOfFiscalYear : startOfFiscalYear.AddYears(-1);
 	}
@@ -108,7 +108,7 @@ public static class DateTimeExtensions
 	/// <param name="value">The date and time for which to determine the start of the month.</param>
 	/// <returns>A <see cref="DateTime"/> instance representing the first day of the month.</returns>
 	public static DateTime StartOfMonth(this DateTime value)
-		=> new(value.Year, value.Month, 1);
+		=> new(value.Year, value.Month, 1, 0, 0, 0, value.Kind);
 
 	/// <summary>
 	/// Calculates the date of the start of the week for the specified <paramref name="value"/>,
@@ -131,7 +131,7 @@ public static class DateTimeExtensions
 	/// <param name="value">The date for which the start of the year is calculated.</param>
 	/// <returns>A <see cref="DateTime"/> instance representing the start of the year.</returns>
 	public static DateTime StartOfYear(this DateTime value)
-		=> new(value.Year, 1, 1);
+		=> new(value.Year, 1, 1, 0, 0, 0, value.Kind);
 
 	/// <summary>
 	/// Returns an enumerable collection of dates from the start date to the end date, inclusive.
