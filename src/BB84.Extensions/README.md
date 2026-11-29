@@ -48,7 +48,8 @@ byte[] data = Encoding.UTF8.GetBytes("Hello, World!");
 
 // Compression (Deflate)
 byte[] compressed   = data.Compress();
-byte[] decompressed = compressed.Decompress();
+byte[] decompressed = compressed.Decompress();                  // throws InvalidDataException above 100 MiB
+byte[] small        = compressed.Decompress(maxLength: 1024);  // custom output limit
 
 // Encoding
 string base64  = data.ToBase64();

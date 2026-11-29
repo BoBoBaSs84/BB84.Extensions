@@ -23,6 +23,8 @@ namespace BB84.Extensions;
 /// </remarks>
 public static partial class ByteExtensions
 {
+	internal const int DefaultMaxDecompressedLength = 100 * 1024 * 1024;
+
 #if NET7_0_OR_GREATER
 	private static readonly Regex Base64Regex = GeneratedBase64Regex();
 
@@ -69,22 +71,39 @@ public static partial class ByteExtensions
 	/// before calling this method.
 	/// </remarks>
 	/// <param name="inputBuffer">The compressed byte array to decompress.</param>
+	/// <param name="maxLength">
+	/// The maximum number of decompressed bytes allowed. Defaults to 104857600 (100 MiB).
+	/// Protects against decompression bombs.
+	/// </param>
 	/// <returns>
 	/// A byte array containing the decompressed data. Returns an empty array if the input contains no data.
 	/// </returns>
-	public static byte[] Decompress(this byte[] inputBuffer)
+	/// <exception cref="ArgumentOutOfRangeException">
+	/// Thrown when <paramref name="maxLength"/> is negative.
+	/// </exception>
+	/// <exception cref="InvalidDataException">
+	/// Thrown when the decompressed data exceeds <paramref name="maxLength"/> bytes.
+	/// </exception>
+	public static byte[] Decompress(this byte[] inputBuffer, int maxLength = DefaultMaxDecompressedLength)
 	{
-		byte[] outputBuffer;
+		if (maxLength < 0)
+			throw new ArgumentOutOfRangeException(nameof(maxLength), $"The parameter {nameof(maxLength)} must not be negative.");
 
-		MemoryStream compressedStream = new(inputBuffer);
-		using (DeflateStream decompressorStream = new(compressedStream, CompressionMode.Decompress))
+		using MemoryStream compressedStream = new(inputBuffer);
+		using DeflateStream decompressorStream = new(compressedStream, CompressionMode.Decompress);
+		using MemoryStream decompressedStream = new();
+
+		byte[] buffer = new byte[81920];
+		int bytesRead;
+		while ((bytesRead = decompressorStream.Read(buffer, 0, buffer.Length)) > 0)
 		{
-			using MemoryStream decompressedStream = new();
-			decompressorStream.CopyTo(decompressedStream);
-			outputBuffer = decompressedStream.ToArray();
+			if (decompressedStream.Length + bytesRead > maxLength)
+				throw new InvalidDataException($"The decompressed data exceeds the maximum length of {maxLength} bytes.");
+
+			decompressedStream.Write(buffer, 0, bytesRead);
 		}
 
-		return outputBuffer;
+		return decompressedStream.ToArray();
 	}
 
 	/// <summary>

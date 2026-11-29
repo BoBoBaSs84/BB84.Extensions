@@ -17,4 +17,8 @@ public sealed partial class StringExtensionsTests
 		Assert.AreNotEqual(compressed, decompressed);
 		Assert.AreEqual(DecompressedContent, decompressed);
 	}
+
+	[TestMethod]
+	public void DecompressExceedsMaxLength()
+		=> Assert.ThrowsExactly<InvalidDataException>(() => CompressedContent.Decompress(DecompressedContent.Length - 1));
 }

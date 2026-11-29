@@ -62,14 +62,24 @@ public static partial class StringExtensions
 	/// the byte array and converting the resulting byte array back into a string.
 	/// </remarks>
 	/// <param name="value">A Base64-encoded string representing compressed data.</param>
+	/// <param name="maxLength">
+	/// The maximum number of decompressed bytes allowed. Defaults to 104857600 (100 MiB).
+	/// Protects against decompression bombs.
+	/// </param>
 	/// <returns>
 	/// The decompressed string obtained from the input. If the input is invalid or cannot be decompressed,
 	/// an exception may be thrown.
 	/// </returns>
-	public static string Decompress(this string value)
+	/// <exception cref="ArgumentOutOfRangeException">
+	/// Thrown when <paramref name="maxLength"/> is negative.
+	/// </exception>
+	/// <exception cref="InvalidDataException">
+	/// Thrown when the decompressed data exceeds <paramref name="maxLength"/> bytes.
+	/// </exception>
+	public static string Decompress(this string value, int maxLength = ByteExtensions.DefaultMaxDecompressedLength)
 	{
 		byte[] inputBuffer = Convert.FromBase64String(value);
-		byte[] outputBuffer = inputBuffer.Decompress();
+		byte[] outputBuffer = inputBuffer.Decompress(maxLength);
 		return outputBuffer.GetString();
 	}
 
