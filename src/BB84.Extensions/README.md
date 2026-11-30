@@ -241,7 +241,7 @@ int[] upTo10   = value.ArrayUp(10);    // [5, 6, 7, 8, 9, 10]
 int[] downTo0  = value.ArrayDown(0);   // [5, 4, 3, 2, 1, 0]
 // Before 5.0 both padded the result with leading zeros and sized it by the
 // bound instead of the range, so ArrayUp(10) returned 11 elements.
-// Before 5.0 ArrayDown also returned its range in ascending order.
+// Before 6.0 ArrayDown also returned its range in ascending order.
 
 // Loop
 value.For(i => Console.Write(i));      // 0 1 2 3 4

@@ -1,7 +1,7 @@
 <Project>
 
 	<PropertyGroup Label="Versioning">
-		<VersionMajor>5</VersionMajor>
+		<VersionMajor>6</VersionMajor>
 		<VersionMinor>0</VersionMinor>
 		<VersionPatch>$([System.DateTime]::UtcNow.ToString("MMdd"))</VersionPatch>
 		<VersionRevision>$([System.DateTime]::UtcNow.TimeOfDay.TotalMinutes.ToString("0"))</VersionRevision>
@@ -21,13 +21,12 @@
 		<EnableNETAnalyzers>True</EnableNETAnalyzers>
 		<EnablePackageValidation>True</EnablePackageValidation>
 		<!--
-			Without a baseline this only checks that the target frameworks of one build agree with each
-			other, not that the public API still agrees with what was shipped. Set this to 5.0.0 once
-			that version is on nuget.org; it cannot be set before then, because the baseline has to be
-			a package that can actually be restored. The 5.0 breaks are listed in the release notes and
-			belong in a CompatibilitySuppressions.xml at that point, so later breaks stand out.
+			The baseline is the last shipped package on nuget.org, so the public API is checked against
+			what was released, not only across the target frameworks of one build. Intentional breaks
+			are recorded in each project's CompatibilitySuppressions.xml, so new breaks stand out. Move
+			the baseline forward after each release.
 		-->
-		<!-- <PackageValidationBaselineVersion>5.0.0</PackageValidationBaselineVersion> -->
+		<PackageValidationBaselineVersion>5.0.1118</PackageValidationBaselineVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Label="Technical">
