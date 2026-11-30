@@ -29,11 +29,8 @@ public static class StreamExtensions
 	/// </returns>
 	public static byte[] ToByteArray(this Stream inputStream)
 	{
-		byte[] buffer = new byte[16 * 1024];
-		int read;
 		using MemoryStream memoryStream = new();
-		while ((read = inputStream.Read(buffer, 0, buffer.Length)) > 0)
-			memoryStream.Write(buffer, 0, read);
+		inputStream.CopyTo(memoryStream, 16 * 1024);
 		return memoryStream.ToArray();
 	}
 
