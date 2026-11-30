@@ -15,8 +15,8 @@ namespace BB84.Extensions.Common;
 /// siblings. Routing every check through this class keeps the conditional compilation in one
 /// place instead of repeating it at every call site, and gives all guards the same exception shape.
 /// <para>
-/// The file is shared by source with <c>BB84.WinForms.Extensions</c>, which ships as an independent
-/// package and therefore cannot reference this assembly.
+/// <c>BB84.WinForms.Extensions</c> carries an equivalent type. The two are deliberately not shared,
+/// because the packages ship independently and neither references the other.
 /// </para>
 /// </remarks>
 internal static class Guard
