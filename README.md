@@ -41,7 +41,7 @@ The core library. Extension methods for common .NET types, including:
 - **Serialization** — `ToJson` / `FromJson`, `ToXml` / `FromXml`
 - **Spans / Memory** — allocation-free `TakeRandom`, `GetHexString`, `ToByteArray`
 - **Streams** — `ToByteArray`, `ToByteArrayAsync`
-- **Strings** — compression, AES encryption, hashing, formatting, null checks
+- **Strings** — compression, hashing, formatting, null checks
 - **Tasks** — `AsSync`, `ToSafeSync`, `SafeFireAndForget`
 - **TimeOnly** — midnight-crossing `IsBetween`
 
