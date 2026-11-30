@@ -237,15 +237,15 @@ references:
   isSpec: "True"
   fullName: BB84.Extensions.ByteExtensions.Compress
   nameWithType: ByteExtensions.Compress
-- uid: BB84.Extensions.ByteExtensions.Decompress(System.Byte[])
-  name: Decompress(byte[])
-  href: api/BB84.Extensions.ByteExtensions.html#BB84_Extensions_ByteExtensions_Decompress_System_Byte___
-  commentId: M:BB84.Extensions.ByteExtensions.Decompress(System.Byte[])
-  name.vb: Decompress(Byte())
-  fullName: BB84.Extensions.ByteExtensions.Decompress(byte[])
-  fullName.vb: BB84.Extensions.ByteExtensions.Decompress(Byte())
-  nameWithType: ByteExtensions.Decompress(byte[])
-  nameWithType.vb: ByteExtensions.Decompress(Byte())
+- uid: BB84.Extensions.ByteExtensions.Decompress(System.Byte[],System.Int32)
+  name: Decompress(byte[], int)
+  href: api/BB84.Extensions.ByteExtensions.html#BB84_Extensions_ByteExtensions_Decompress_System_Byte___System_Int32_
+  commentId: M:BB84.Extensions.ByteExtensions.Decompress(System.Byte[],System.Int32)
+  name.vb: Decompress(Byte(), Integer)
+  fullName: BB84.Extensions.ByteExtensions.Decompress(byte[], int)
+  fullName.vb: BB84.Extensions.ByteExtensions.Decompress(Byte(), Integer)
+  nameWithType: ByteExtensions.Decompress(byte[], int)
+  nameWithType.vb: ByteExtensions.Decompress(Byte(), Integer)
 - uid: BB84.Extensions.ByteExtensions.Decompress*
   name: Decompress
   href: api/BB84.Extensions.ByteExtensions.html#BB84_Extensions_ByteExtensions_Decompress_
@@ -3000,15 +3000,15 @@ references:
   isSpec: "True"
   fullName: BB84.Extensions.StringExtensions.Compress
   nameWithType: StringExtensions.Compress
-- uid: BB84.Extensions.StringExtensions.Decompress(System.String)
-  name: Decompress(string)
-  href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Decompress_System_String_
-  commentId: M:BB84.Extensions.StringExtensions.Decompress(System.String)
-  name.vb: Decompress(String)
-  fullName: BB84.Extensions.StringExtensions.Decompress(string)
-  fullName.vb: BB84.Extensions.StringExtensions.Decompress(String)
-  nameWithType: StringExtensions.Decompress(string)
-  nameWithType.vb: StringExtensions.Decompress(String)
+- uid: BB84.Extensions.StringExtensions.Decompress(System.String,System.Int32)
+  name: Decompress(string, int)
+  href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Decompress_System_String_System_Int32_
+  commentId: M:BB84.Extensions.StringExtensions.Decompress(System.String,System.Int32)
+  name.vb: Decompress(String, Integer)
+  fullName: BB84.Extensions.StringExtensions.Decompress(string, int)
+  fullName.vb: BB84.Extensions.StringExtensions.Decompress(String, Integer)
+  nameWithType: StringExtensions.Decompress(string, int)
+  nameWithType.vb: StringExtensions.Decompress(String, Integer)
 - uid: BB84.Extensions.StringExtensions.Decompress*
   name: Decompress
   href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Decompress_
@@ -3016,38 +3016,6 @@ references:
   isSpec: "True"
   fullName: BB84.Extensions.StringExtensions.Decompress
   nameWithType: StringExtensions.Decompress
-- uid: BB84.Extensions.StringExtensions.Decrypt(System.String,System.String)
-  name: Decrypt(string, string)
-  href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Decrypt_System_String_System_String_
-  commentId: M:BB84.Extensions.StringExtensions.Decrypt(System.String,System.String)
-  name.vb: Decrypt(String, String)
-  fullName: BB84.Extensions.StringExtensions.Decrypt(string, string)
-  fullName.vb: BB84.Extensions.StringExtensions.Decrypt(String, String)
-  nameWithType: StringExtensions.Decrypt(string, string)
-  nameWithType.vb: StringExtensions.Decrypt(String, String)
-- uid: BB84.Extensions.StringExtensions.Decrypt*
-  name: Decrypt
-  href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Decrypt_
-  commentId: Overload:BB84.Extensions.StringExtensions.Decrypt
-  isSpec: "True"
-  fullName: BB84.Extensions.StringExtensions.Decrypt
-  nameWithType: StringExtensions.Decrypt
-- uid: BB84.Extensions.StringExtensions.Encrypt(System.String,System.String)
-  name: Encrypt(string, string)
-  href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Encrypt_System_String_System_String_
-  commentId: M:BB84.Extensions.StringExtensions.Encrypt(System.String,System.String)
-  name.vb: Encrypt(String, String)
-  fullName: BB84.Extensions.StringExtensions.Encrypt(string, string)
-  fullName.vb: BB84.Extensions.StringExtensions.Encrypt(String, String)
-  nameWithType: StringExtensions.Encrypt(string, string)
-  nameWithType.vb: StringExtensions.Encrypt(String, String)
-- uid: BB84.Extensions.StringExtensions.Encrypt*
-  name: Encrypt
-  href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_Encrypt_
-  commentId: Overload:BB84.Extensions.StringExtensions.Encrypt
-  isSpec: "True"
-  fullName: BB84.Extensions.StringExtensions.Encrypt
-  nameWithType: StringExtensions.Encrypt
 - uid: BB84.Extensions.StringExtensions.EqualsCaseSensitive(System.String,System.String)
   name: EqualsCaseSensitive(string, string)
   href: api/BB84.Extensions.StringExtensions.html#BB84_Extensions_StringExtensions_EqualsCaseSensitive_System_String_System_String_

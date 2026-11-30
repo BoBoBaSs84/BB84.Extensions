@@ -16,7 +16,7 @@
       
       
       
-      <meta name="docfx:docurl" content="https://github.com/BoBoBaSs84/BB84.Extensions/new/v5.0.1118.0/apiSpec/new?filename=BB84_Extensions_ColorExtensions.md&amp;value=---%0Auid%3A%20BB84.Extensions.ColorExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="docfx:docurl" content="https://github.com/BoBoBaSs84/BB84.Extensions/new/v6.0.1201.0/apiSpec/new?filename=BB84_Extensions_ColorExtensions.md&amp;value=---%0Auid%3A%20BB84.Extensions.ColorExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -85,7 +85,7 @@
 
 
   <h1 id="BB84_Extensions_ColorExtensions" data-uid="BB84.Extensions.ColorExtensions" class="text-break">
-Class ColorExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L22"><i class="bi bi-code-slash"></i></a>
+Class ColorExtensions  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -147,8 +147,8 @@ including byte arrays and hexadecimal strings, for both ARGB and RGB formats.</p
   <h2 id="BB84_Extensions_ColorExtensions_remarks">Remarks</h2>
   <div class="markdown level0 remarks"><p>This class includes methods to create <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a> objects from ARGB or RGB byte arrays and
 hex strings, as well as methods to convert <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a> objects back into these formats. It
-supports both 32-bit ARGB and 24-bit RGB representations. The methods handle endianness where applicable
-and validate input to ensure correct usage.</p>
+supports both 32-bit ARGB and 24-bit RGB representations. Byte arrays always use blue, green, red
+(and alpha) order, independent of the platform, and input is validated to ensure correct usage.</p>
 </div>
 
 
@@ -160,7 +160,7 @@ and validate input to ensure correct usage.</p>
 
   <h3 id="BB84_Extensions_ColorExtensions_FromARGBHexString_System_String_" data-uid="BB84.Extensions.ColorExtensions.FromARGBHexString(System.String)">
   FromARGBHexString(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L71"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Converts a hexadecimal ARGB color string to a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a> object.</p>
@@ -205,7 +205,7 @@ Returns <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.draw
 
   <h3 id="BB84_Extensions_ColorExtensions_FromArgbByteArray_System_Byte___" data-uid="BB84.Extensions.ColorExtensions.FromArgbByteArray(System.Byte[])">
   FromArgbByteArray(byte[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L43"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a> instance from a byte array containing ARGB color components.</p>
@@ -240,8 +240,7 @@ components of the color, in that order.</p>
   <h4 class="section" id="BB84_Extensions_ColorExtensions_FromArgbByteArray_System_Byte____remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>The components are read in blue, green, red, alpha order, which is the layout
 <a class="xref" href="BB84.Extensions.ColorExtensions.html#BB84_Extensions_ColorExtensions_ToArgbByteArray_System_Drawing_Color_">ToArgbByteArray(Color)</a> produces and the little-endian in-memory layout of a 32 bit ARGB
-value. If the system architecture is not little-endian, the order is reversed before processing.
-The input array is never modified.</p>
+value. The input array is never modified.</p>
 </div>
 
   <h4 class="section">Exceptions</h4>
@@ -260,7 +259,7 @@ The input array is never modified.</p>
 
   <h3 id="BB84_Extensions_ColorExtensions_FromRGBHexString_System_String_" data-uid="BB84.Extensions.ColorExtensions.FromRGBHexString(System.String)">
   FromRGBHexString(string)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L131"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Converts a hexadecimal RGB color string to a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a> object.</p>
@@ -305,7 +304,7 @@ Returns <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.draw
 
   <h3 id="BB84_Extensions_ColorExtensions_FromRgbByteArray_System_Byte___" data-uid="BB84.Extensions.ColorExtensions.FromRgbByteArray(System.Byte[])">
   FromRgbByteArray(byte[])
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L104"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a> instance from a byte array containing RGB values.</p>
@@ -339,8 +338,7 @@ of the color, in that order.</p>
 
   <h4 class="section" id="BB84_Extensions_ColorExtensions_FromRgbByteArray_System_Byte____remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>The components are read in blue, green, red order, which is the layout
-<a class="xref" href="BB84.Extensions.ColorExtensions.html#BB84_Extensions_ColorExtensions_ToRgbByteArray_System_Drawing_Color_">ToRgbByteArray(Color)</a> produces. If the system architecture is not little-endian, the
-order is reversed before processing. The input array is never modified.</p>
+<a class="xref" href="BB84.Extensions.ColorExtensions.html#BB84_Extensions_ColorExtensions_ToRgbByteArray_System_Drawing_Color_">ToRgbByteArray(Color)</a> produces. The input array is never modified.</p>
 </div>
 
   <h4 class="section">Exceptions</h4>
@@ -359,7 +357,7 @@ order is reversed before processing. The input array is never modified.</p>
 
   <h3 id="BB84_Extensions_ColorExtensions_ToARGBHexString_System_Drawing_Color_" data-uid="BB84.Extensions.ColorExtensions.ToARGBHexString(System.Drawing.Color)">
   ToARGBHexString(Color)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L201"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L178"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Converts the specified color <code class="paramref">value</code> to its ARGB hexadecimal string representation.</p>
@@ -400,7 +398,7 @@ of the color, respectively, in two-digit hexadecimal notation.</p>
 
   <h3 id="BB84_Extensions_ColorExtensions_ToArgbByteArray_System_Drawing_Color_" data-uid="BB84.Extensions.ColorExtensions.ToArgbByteArray(System.Drawing.Color)">
   ToArgbByteArray(Color)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L182"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L166"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Converts the specified color <code class="paramref">value</code> to a byte array in ARGB format.</p>
@@ -432,8 +430,7 @@ of the color, respectively, in two-digit hexadecimal notation.</p>
 
 
   <h4 class="section" id="BB84_Extensions_ColorExtensions_ToArgbByteArray_System_Drawing_Color__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>The resulting byte array contains the blue, green, red, and alpha components of the color in that order.
-If the system is not little-endian, the byte order is reversed to ensure compatibility.</p>
+  <div class="markdown level1 remarks"><p>The resulting byte array contains the blue, green, red, and alpha components of the color in that order.</p>
 </div>
 
 
@@ -443,7 +440,7 @@ If the system is not little-endian, the byte order is reversed to ensure compati
 
   <h3 id="BB84_Extensions_ColorExtensions_ToRGBHexString_System_Drawing_Color_" data-uid="BB84.Extensions.ColorExtensions.ToRGBHexString(System.Drawing.Color)">
   ToRGBHexString(Color)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L232"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L201"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Converts the specified color <code class="paramref">value</code> to its RGB hexadecimal string representation.</p>
@@ -484,7 +481,7 @@ of the color, respectively, in two-digit hexadecimal notation.</p>
 
   <h3 id="BB84_Extensions_ColorExtensions_ToRgbByteArray_System_Drawing_Color_" data-uid="BB84.Extensions.ColorExtensions.ToRgbByteArray(System.Drawing.Color)">
   ToRgbByteArray(Color)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L213"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L189"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Converts the specified color <code class="paramref">value</code> to a byte array in RGB format.</p>
@@ -516,8 +513,7 @@ of the color, respectively, in two-digit hexadecimal notation.</p>
 
 
   <h4 class="section" id="BB84_Extensions_ColorExtensions_ToRgbByteArray_System_Drawing_Color__remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>The resulting byte array contains the blue, green and red components of the color in that order.
-If the system is not little-endian, the byte order is reversed to ensure compatibility.</p>
+  <div class="markdown level1 remarks"><p>The resulting byte array contains the blue, green and red components of the color in that order.</p>
 </div>
 
 
@@ -527,7 +523,7 @@ If the system is not little-endian, the byte order is reversed to ensure compati
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v5.0.1118.0/src/BB84.Extensions/ColorExtensions.cs/#L22" class="edit-link">Edit this page</a>
+          <a href="https://github.com/BoBoBaSs84/BB84.Extensions/blob/v6.0.1201.0/src/BB84.Extensions/ColorExtensions.cs/#L22" class="edit-link">Edit this page</a>
         </div>
 
 
