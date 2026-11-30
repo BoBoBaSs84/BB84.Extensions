@@ -31,4 +31,18 @@ internal static class RandomHelper
 #else
 		=> _threadRandom ??= new(Guid.NewGuid().GetHashCode() ^ Environment.CurrentManagedThreadId);
 #endif
+
+	/// <summary>
+	/// Shuffles the elements of the <paramref name="list"/> in place, using the Fisher-Yates algorithm.
+	/// </summary>
+	/// <typeparam name="T">The type of elements in the list.</typeparam>
+	/// <param name="list">The list to shuffle.</param>
+	internal static void Shuffle<T>(IList<T> list)
+	{
+		for (int currentPosition = list.Count - 1; currentPosition > 0; currentPosition--)
+		{
+			int newPosition = Random.Next(currentPosition + 1);
+			(list[newPosition], list[currentPosition]) = (list[currentPosition], list[newPosition]);
+		}
+	}
 }

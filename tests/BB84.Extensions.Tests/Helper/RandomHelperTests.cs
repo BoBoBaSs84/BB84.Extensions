@@ -31,4 +31,15 @@ public sealed class RandomHelperTests
 
 		Assert.IsEmpty(outOfRange);
 	}
+
+	[TestMethod]
+	[Description("Should keep every element when shuffling in place.")]
+	public void ShuffleShouldKeepAllElements()
+	{
+		int[] values = [.. Enumerable.Range(0, 100)];
+
+		RandomHelper.Shuffle(values);
+
+		CollectionAssert.AreEquivalent(Enumerable.Range(0, 100).ToArray(), values);
+	}
 }
