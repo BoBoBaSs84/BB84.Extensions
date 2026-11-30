@@ -3,6 +3,8 @@
 //
 // This source code is licensed under the MIT license found in the
 // LICENSE file in the root directory of this source tree.
+using BB84.Extensions.Helper;
+
 namespace BB84.Extensions;
 
 /// <summary>
@@ -24,7 +26,11 @@ public static class ArrayExtensions
 	/// A new array containing the elements of the original array in random order.
 	/// </returns>
 	public static T[] Randomize<T>(this T[] array)
-		=> [.. ListExtensions.Randomize(array)];
+	{
+		T[] newArray = [.. array];
+		RandomHelper.Shuffle(newArray);
+		return newArray;
+	}
 
 	/// <summary>
 	/// Selects a random element from the specified <paramref name="array"/>.

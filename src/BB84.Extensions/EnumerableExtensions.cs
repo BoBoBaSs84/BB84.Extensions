@@ -4,6 +4,7 @@
 // This source code is licensed under the MIT license found in the
 // LICENSE file in the root directory of this source tree.
 using BB84.Extensions.Common;
+using BB84.Extensions.Helper;
 
 namespace BB84.Extensions;
 
@@ -128,7 +129,12 @@ public static class EnumerableExtensions
 	/// A new collection with the items in a randomized order.
 	/// </returns>
 	public static IEnumerable<T> Randomize<T>(this IEnumerable<T> values)
-		=> values.ToList().Randomize();
+	{
+		// ToList already makes the copy the caller gets back, so it is shuffled in place.
+		List<T> list = values.ToList();
+		RandomHelper.Shuffle(list);
+		return list;
+	}
 
 	/// <summary>
 	/// Returns a randomly choosen item from the collection of <paramref name="values"/>.

@@ -68,14 +68,7 @@ public static class ListExtensions
 	public static IList<T> Randomize<T>(this IList<T> list)
 	{
 		IList<T> newList = [.. list];
-
-		int sourceCount = newList.Count;
-		for (int currentPosition = sourceCount - 1; currentPosition > 0; currentPosition--)
-		{
-			int newPosition = RandomHelper.Random.Next(currentPosition + 1);
-			(newList[newPosition], newList[currentPosition]) = (newList[currentPosition], newList[newPosition]);
-		}
-
+		RandomHelper.Shuffle(newList);
 		return newList;
 	}
 
