@@ -16,8 +16,8 @@ namespace BB84.Extensions;
 /// <remarks>
 /// This class includes methods to create <see cref="Color"/> objects from ARGB or RGB byte arrays and
 /// hex strings, as well as methods to convert <see cref="Color"/> objects back into these formats. It
-/// supports both 32-bit ARGB and 24-bit RGB representations. The methods handle endianness where applicable
-/// and validate input to ensure correct usage.
+/// supports both 32-bit ARGB and 24-bit RGB representations. Byte arrays always use blue, green, red
+/// (and alpha) order, independent of the platform, and input is validated to ensure correct usage.
 /// </remarks>
 public static class ColorExtensions
 {
@@ -27,8 +27,7 @@ public static class ColorExtensions
 	/// <remarks>
 	/// The components are read in blue, green, red, alpha order, which is the layout
 	/// <see cref="ToArgbByteArray"/> produces and the little-endian in-memory layout of a 32 bit ARGB
-	/// value. If the system architecture is not little-endian, the order is reversed before processing.
-	/// The input array is never modified.
+	/// value. The input array is never modified.
 	/// </remarks>
 	/// <param name="value">
 	/// A byte array containing exactly 4 elements, representing the blue, green, red, and alpha
@@ -48,14 +47,7 @@ public static class ColorExtensions
 		if (value.Length != 4)
 			throw new ArgumentException("ARGB color must be 4 bytes long!", nameof(value));
 
-		byte[] ordered = Order(value);
-
-		int a = ordered[3];
-		int r = ordered[2];
-		int g = ordered[1];
-		int b = ordered[0];
-
-		return Color.FromArgb(a, r, g, b);
+		return Color.FromArgb(value[3], value[2], value[1], value[0]);
 	}
 
 	/// <summary>
@@ -96,8 +88,7 @@ public static class ColorExtensions
 	/// </summary>
 	/// <remarks>
 	/// The components are read in blue, green, red order, which is the layout
-	/// <see cref="ToRgbByteArray"/> produces. If the system architecture is not little-endian, the
-	/// order is reversed before processing. The input array is never modified.
+	/// <see cref="ToRgbByteArray"/> produces. The input array is never modified.
 	/// </remarks>
 	/// <param name="value">
 	/// A byte array containing exactly three elements representing the blue, green, and red components
@@ -117,13 +108,7 @@ public static class ColorExtensions
 		if (value.Length != 3)
 			throw new ArgumentException("RGB color must be 3 bytes long!", nameof(value));
 
-		byte[] ordered = Order(value);
-
-		int r = ordered[2];
-		int g = ordered[1];
-		int b = ordered[0];
-
-		return Color.FromArgb(r, g, b);
+		return Color.FromArgb(value[2], value[1], value[0]);
 	}
 
 	/// <summary>
@@ -175,19 +160,11 @@ public static class ColorExtensions
 	/// </summary>
 	/// <remarks>
 	/// The resulting byte array contains the blue, green, red, and alpha components of the color in that order.
-	/// If the system is not little-endian, the byte order is reversed to ensure compatibility.
 	/// </remarks>
 	/// <param name="value">The <see cref="Color"/> to convert.</param>
 	/// <returns>A byte array containing the color components in ARGB order.</returns>
 	public static byte[] ToArgbByteArray(this Color value)
-	{
-		byte[] bytes = [value.B, value.G, value.R, value.A];
-
-		if (!BitConverter.IsLittleEndian)
-			Array.Reverse(bytes);
-
-		return bytes;
-	}
+		=> [value.B, value.G, value.R, value.A];
 
 	/// <summary>
 	/// Converts the specified color <paramref name="value"/> to its ARGB hexadecimal string representation.
@@ -206,19 +183,11 @@ public static class ColorExtensions
 	/// </summary>
 	/// <remarks>
 	/// The resulting byte array contains the blue, green and red components of the color in that order.
-	/// If the system is not little-endian, the byte order is reversed to ensure compatibility.
 	/// </remarks>
 	/// <param name="value">The <see cref="Color"/> to convert.</param>
 	/// <returns>A byte array containing the color components in RGB order.</returns>
 	public static byte[] ToRgbByteArray(this Color value)
-	{
-		byte[] bytes = [value.B, value.G, value.R];
-
-		if (!BitConverter.IsLittleEndian)
-			Array.Reverse(bytes);
-
-		return bytes;
-	}
+		=> [value.B, value.G, value.R];
 
 	/// <summary>
 	/// Converts the specified color <paramref name="value"/> to its RGB hexadecimal string representation.
@@ -231,24 +200,4 @@ public static class ColorExtensions
 	/// </returns>
 	public static string ToRGBHexString(this Color value)
 		=> $"#{value.R:X2}{value.G:X2}{value.B:X2}";
-
-	/// <summary>
-	/// Returns the component bytes in the order this platform expects.
-	/// </summary>
-	/// <remarks>
-	/// A copy is returned on big-endian platforms so the caller's array is left untouched. Reversing
-	/// in place made a conversion mutate its own input, which is not something a <c>From</c> method
-	/// should ever do.
-	/// </remarks>
-	/// <param name="value">The component bytes in little-endian order.</param>
-	/// <returns>The component bytes in platform order.</returns>
-	private static byte[] Order(byte[] value)
-	{
-		if (BitConverter.IsLittleEndian)
-			return value;
-
-		byte[] reversed = (byte[])value.Clone();
-		Array.Reverse(reversed);
-		return reversed;
-	}
 }
